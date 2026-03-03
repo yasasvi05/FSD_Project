@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – VYANA</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .dashboard-header { background: linear-gradient(135deg, #C084FC 0%, #7C3AED 60%, #4F46E5 100%); border-radius: var(--radius-lg); padding: 2.5rem; color: white; margin-bottom: 2rem; position: relative; overflow: hidden; }
+    .dashboard-header::after { content: '🌸'; position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-size: 6rem; opacity: 0.15; }
+    .dashboard-header h2 { color: white; font-size: 1.8rem; margin-bottom: 0.3rem; }
+    .dashboard-header p { opacity: 0.9; font-size: 1rem; }
+    .mood-section { background: white; border-radius: var(--radius-md); padding: 1.8rem; box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; }
+    .mood-section h3 { margin-bottom: 1.2rem; }
+    .action-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-bottom: 1.5rem; }
+    .action-card { background: white; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm); transition: var(--transition); display: flex; flex-direction: column; gap: 0.8rem; }
+    .action-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .action-card .card-icon { font-size: 2rem; }
+    .action-card h3 { font-size: 1rem; margin: 0; }
+    .action-card p { font-size: 0.85rem; margin: 0; }
+    .selfcare-card { background: linear-gradient(135deg, #F0FFF4, #DCFCE7); border-radius: var(--radius-md); padding: 1.8rem; border: 1px solid #BBF7D0; }
+    .selfcare-card h3 { color: #16A34A; }
+    .nav-shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 1.5rem; }
+    .shortcut { background: white; border-radius: var(--radius-md); padding: 1rem; text-align: center; text-decoration: none; color: var(--text-primary); font-size: 0.85rem; font-weight: 700; box-shadow: var(--shadow-sm); transition: var(--transition); }
+    .shortcut:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); color: var(--btn-primary); }
+    .shortcut .shortcut-icon { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+    @media (max-width: 640px) { .action-cards { grid-template-columns: 1fr; } .nav-shortcuts { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+  <nav class="navbar">
+    <a href="/dashboard" class="navbar-brand"><span class="logo-icon">🌸</span> VYANA</a>
+    <div class="navbar-nav">
+      <a href="/chat" class="nav-link">💬 Chat</a>
+      <a href="/mood" class="nav-link">📊 Mood</a>
+      <a href="/selfcare" class="nav-link">🌿 Self-Care</a>
+      <a href="/profile" class="nav-link">👤 Profile</a>
+      <a href="/auth/logout" class="btn btn-secondary btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <div class="page-container">
+    <div class="dashboard-header">
+      <p id="greeting" style="font-size:0.9rem;opacity:0.8;margin-bottom:0.3rem;">Loading...</p>
+      <h2 id="userName">Good morning! 🌙</h2>
+      <p>How are you feeling today?</p>
+    </div>
+
+    <div class="nav-shortcuts">
+      <a href="/chat" class="shortcut"><span class="shortcut-icon">💬</span>Chat</a>
+      <a href="/mood" class="shortcut"><span class="shortcut-icon">📊</span>Mood</a>
+      <a href="/selfcare" class="shortcut"><span class="shortcut-icon">🌿</span>Self-Care</a>
+      <a href="/selfcare/emergency" class="shortcut"><span class="shortcut-icon">🆘</span>Emergency</a>
+    </div>
+
+    <div class="mood-section">
+      <h3>How are you feeling right now?</h3>
+      <div class="mood-grid">
+        <button class="mood-btn" data-mood="happy" onclick="logMood('happy')"><span class="mood-emoji">😊</span>Happy</button>
+        <button class="mood-btn" data-mood="sad" onclick="logMood('sad')"><span class="mood-emoji">😔</span>Sad</button>
+        <button class="mood-btn" data-mood="angry" onclick="logMood('angry')"><span class="mood-emoji">😤</span>Angry</button>
+        <button class="mood-btn" data-mood="stressed" onclick="logMood('stressed')"><span class="mood-emoji">😰</span>Stressed</button>
+        <button class="mood-btn" data-mood="calm" onclick="logMood('calm')"><span class="mood-emoji">😌</span>Calm</button>
+        <button class="mood-btn" data-mood="neutral" onclick="logMood('neutral')"><span class="mood-emoji">😐</span>Neutral</button>
+      </div>
+    </div>
+
+    <div class="action-cards">
+      <div class="action-card">
+        <span class="card-icon">💬</span>
+        <h3>Chat with VYANA</h3>
+        <p>Start a conversation with your AI companion</p>
+        <a href="/chat" class="btn btn-primary btn-sm">Start Talking</a>
+      </div>
+      <div class="action-card">
+        <span class="card-icon">📈</span>
+        <h3>Your Mood Journey</h3>
+        <p id="moodSummary">Loading mood data...</p>
+        <a href="/mood" class="btn btn-secondary btn-sm">View History</a>
+      </div>
+    </div>
+
+    <div class="selfcare-card">
+      <h3>✨ Today's Self-Care Suggestion</h3>
+      <p id="selfcareText" style="margin:0.8rem 0;font-size:1rem;color:var(--text-primary);">Loading...</p>
+      <a href="/selfcare" class="btn btn-peach btn-sm" style="margin-top:0.5rem;">Explore More</a>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    const selfcares = [
+      'Take 5 deep breaths. Inhale peace, exhale stress. 🌬️',
+      'Write down 3 things you are grateful for today. 📝',
+      'Drink a glass of water and take a short walk. 🚶',
+      'Close your eyes for 2 minutes and just breathe. 🧘',
+      'Send a kind message to someone you care about. 💌'
+    ];
+
+    async function init() {
+      try {
+        const res = await fetch('/dashboard/api/info');
+        const data = await res.json();
+        document.getElementById('greeting').textContent = data.greeting + ',';
+        document.getElementById('userName').textContent = data.name + '! 🌙';
+      } catch(e) {}
+
+      try {
+        const res = await fetch('/mood/api/week');
+        const data = await res.json();
+        const counts = data.counts || {};
+        const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+        document.getElementById('moodSummary').textContent = top ? `Most common this week: ${top[0]} (${top[1]}x)` : 'Start logging your moods!';
+      } catch(e) {}
+
+      document.getElementById('selfcareText').textContent = selfcares[Math.floor(Math.random() * selfcares.length)];
+    }
+
+    async function logMood(mood) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      document.querySelector(`[data-mood="${mood}"]`).classList.add('selected');
+      try {
+        await fetch('/mood/api/log', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ mood })
+        });
+        showToast(`Mood logged: ${mood} ✓`);
+      } catch(e) { showToast('Could not log mood', 'error'); }
+    }
+
+    init();
+  </script>
+</body>
+</html>

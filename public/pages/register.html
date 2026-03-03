@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join VYANA – Register</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+    .auth-layout { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 70px); }
+    .auth-panel { background: linear-gradient(135deg, #C084FC 0%, #7C3AED 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem; color: white; }
+    .auth-panel h2 { font-size: 2rem; margin-bottom: 1rem; color: white; }
+    .auth-panel p { opacity: 0.9; text-align: center; line-height: 1.8; }
+    .benefit-list { margin-top: 2rem; list-style: none; }
+    .benefit-list li { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; font-weight: 600; font-size: 0.95rem; }
+    .auth-form-side { display: flex; align-items: center; justify-content: center; padding: 2rem; background: var(--bg-primary); }
+    .auth-card { background: white; border-radius: var(--radius-lg); padding: 2.5rem; width: 100%; max-width: 440px; box-shadow: var(--shadow-lg); }
+    .auth-title { font-size: 1.7rem; margin-bottom: 0.3rem; }
+    .auth-subtitle { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.8rem; }
+    .terms-link { color: var(--btn-primary); text-decoration: none; font-weight: 700; }
+    @media (max-width: 768px) { .auth-layout { grid-template-columns: 1fr; } .auth-panel { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+  <nav class="navbar">
+    <a href="/" class="navbar-brand"><span class="logo-icon">🌸</span> VYANA</a>
+    <a href="/" class="btn btn-secondary btn-sm">🏠 Home</a>
+  </nav>
+  <div class="auth-layout">
+    <div class="auth-panel">
+      <div style="font-size:3rem;margin-bottom:1rem;">🌱</div>
+      <h2>Begin Your Wellness Journey</h2>
+      <p>Join thousands who are taking care of their mental health with VYANA's compassionate support.</p>
+      <ul class="benefit-list">
+        <li>💜 Free 24/7 emotional support</li>
+        <li>🔒 Private & secure conversations</li>
+        <li>📈 Track your mood patterns</li>
+        <li>✨ Personalized self-care tips</li>
+        <li>🆘 Emergency support resources</li>
+      </ul>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <h2 class="auth-title">🌱 Join VYANA</h2>
+        <p class="auth-subtitle">Create your free account today</p>
+        <div id="alert-box"></div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="fullName" class="form-control" placeholder="Your full name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="password" class="form-control" placeholder="At least 6 characters" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <div class="checkbox-group">
+            <input type="checkbox" id="agree">
+            <label for="agree">I agree to the <a href="#" class="terms-link">Terms</a> and <a href="#" class="terms-link">Privacy Policy</a></label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="registerBtn" onclick="doRegister()">🔒 Create Account</button>
+        <div class="divider-text">already have an account?</div>
+        <a href="/auth/login" class="btn btn-secondary btn-full">Log In</a>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    async function doRegister() {
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const agree = document.getElementById('agree').checked;
+      const alertBox = document.getElementById('alert-box');
+      const btn = document.getElementById('registerBtn');
+      if (!agree) return showAlert('Please agree to the Terms and Privacy Policy', 'error');
+      if (!fullName || !email || !password) return showAlert('All fields are required', 'error');
+      btn.disabled = true; btn.textContent = 'Creating account...';
+      try {
+        const res = await fetch('/auth/register', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ fullName, email, password })
+        });
+        const data = await res.json();
+        if (data.success) { window.location.href = data.redirect; }
+        else { showAlert(data.error || 'Registration failed', 'error'); btn.disabled = false; btn.textContent = '🔒 Create Account'; }
+      } catch(e) { showAlert('Network error. Try again.', 'error'); btn.disabled = false; btn.textContent = '🔒 Create Account'; }
+    }
+    function showAlert(msg, type) {
+      document.getElementById('alert-box').innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+    }
+    document.addEventListener('keypress', e => { if(e.key==='Enter') doRegister(); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Tracker – VYANA</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .week-row { display: flex; gap: 0.5rem; margin: 1rem 0; }
+    .day-cell { flex: 1; text-align: center; }
+    .day-emoji { font-size: 1.6rem; display: block; }
+    .day-label { font-size: 0.7rem; color: var(--text-light); font-weight: 700; }
+    .entry-item { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(196,168,224,0.15); }
+    .entry-item:last-child { border-bottom: none; }
+    .entry-left { display: flex; align-items: center; gap: 0.8rem; }
+    .entry-mood-icon { font-size: 1.5rem; }
+    .entry-date { font-size: 0.8rem; color: var(--text-light); }
+    .entry-mood-name { font-weight: 700; text-transform: capitalize; }
+    .pattern-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+  <nav class="navbar">
+    <a href="/dashboard" class="navbar-brand"><span class="logo-icon">🌸</span> VYANA</a>
+    <div class="navbar-nav">
+      <a href="/dashboard" class="nav-link">← Back</a>
+      <a href="/auth/logout" class="btn btn-secondary btn-sm">Logout</a>
+    </div>
+  </nav>
+  <div class="page-container">
+    <div class="page-header">
+      <h1>📊 Your Mood Journey</h1>
+      <p>Track and understand your emotional patterns</p>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-header">Log Today's Mood</div>
+      <div class="mood-grid">
+        <button class="mood-btn" data-mood="happy" onclick="selectMood('happy')"><span class="mood-emoji">😊</span>Happy</button>
+        <button class="mood-btn" data-mood="sad" onclick="selectMood('sad')"><span class="mood-emoji">😔</span>Sad</button>
+        <button class="mood-btn" data-mood="angry" onclick="selectMood('angry')"><span class="mood-emoji">😤</span>Angry</button>
+        <button class="mood-btn" data-mood="stressed" onclick="selectMood('stressed')"><span class="mood-emoji">😰</span>Stressed</button>
+        <button class="mood-btn" data-mood="calm" onclick="selectMood('calm')"><span class="mood-emoji">😌</span>Calm</button>
+        <button class="mood-btn" data-mood="neutral" onclick="selectMood('neutral')"><span class="mood-emoji">😐</span>Neutral</button>
+      </div>
+      <div class="form-group" style="margin-top:1rem;">
+        <label class="form-label">Add a note (optional)</label>
+        <input type="text" id="moodNote" class="form-control" placeholder="How are you feeling...">
+      </div>
+      <button class="btn btn-primary" onclick="logMood()">Log Mood ✓</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">📅 This Week</div>
+        <div class="week-row" id="weekRow">
+          <div class="spinner"></div>
+        </div>
+        <div id="weekSummary" style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.5rem;"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">📈 Mood Breakdown</div>
+        <div id="moodBars"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <div class="card-header">📋 Recent Entries</div>
+      <div id="entryList"><div class="spinner"></div></div>
+      <button class="btn btn-secondary btn-sm" style="margin-top:1rem;" onclick="loadMore()">Load More</button>
+    </div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <div class="card-header">💡 Patterns Detected</div>
+      <div id="patterns">
+        <div class="pattern-item">📊 Loading your mood patterns...</div>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    const moodEmojis = { happy:'😊', sad:'😔', angry:'😤', stressed:'😰', calm:'😌', neutral:'😐', anxious:'😟' };
+    const moodColors = { happy:'#F59E0B', sad:'#60A5FA', angry:'#F87171', stressed:'#A78BFA', calm:'#34D399', neutral:'#9CA3AF' };
+    const days = ['S','M','T','W','T','F','S'];
+    let selectedMood = null;
+    let page = 0;
+
+    function selectMood(mood) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      document.querySelector(`[data-mood="${mood}"]`).classList.add('selected');
+      selectedMood = mood;
+    }
+
+    async function logMood() {
+      if (!selectedMood) return showToast('Please select a mood first', 'error');
+      const note = document.getElementById('moodNote').value;
+      try {
+        await fetch('/mood/api/log', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ mood: selectedMood, note })
+        });
+        showToast(`Mood logged: ${selectedMood} ✓`);
+        document.getElementById('moodNote').value = '';
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        selectedMood = null;
+        loadData();
+      } catch(e) { showToast('Failed to log mood', 'error'); }
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('/mood/api/week');
+        const data = await res.json();
+        renderWeek(data.entries || []);
+        renderBars(data.counts || {});
+        renderPatterns(data.counts || {});
+      } catch(e) {}
+      loadEntries();
+    }
+
+    function renderWeek(entries) {
+      const today = new Date();
+      const row = document.getElementById('weekRow');
+      row.innerHTML = '';
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today); d.setDate(today.getDate() - i);
+        const dateStr = d.toDateString();
+        const entry = entries.find(e => new Date(e.date).toDateString() === dateStr);
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+        cell.innerHTML = `<span class="day-emoji">${entry ? moodEmojis[entry.mood] || '😐' : '⬜'}</span><span class="day-label">${days[d.getDay()]}</span>`;
+        row.appendChild(cell);
+      }
+      document.getElementById('weekSummary').textContent = entries.length > 0 ? `${entries.length} moods logged this week` : 'No moods logged this week yet';
+    }
+
+    function renderBars(counts) {
+      const container = document.getElementById('moodBars');
+      if (Object.keys(counts).length === 0) { container.innerHTML = '<div class="empty-state"><p>No mood data yet</p></div>'; return; }
+      const max = Math.max(...Object.values(counts));
+      container.innerHTML = Object.entries(counts).map(([mood, count]) => `
+        <div class="mood-bar">
+          <span class="mood-bar-label">${moodEmojis[mood] || '😐'} ${mood}</span>
+          <div class="mood-bar-track"><div class="mood-bar-fill" style="width:${(count/max)*100}%;background:${moodColors[mood]||'#C084FC'}"></div></div>
+          <span class="mood-bar-count">${count}</span>
+        </div>`).join('');
+    }
+
+    async function loadEntries() {
+      try {
+        const res = await fetch(`/mood/api/history?page=${page}`);
+        const entries = await res.json();
+        const list = document.getElementById('entryList');
+        if (page === 0) list.innerHTML = '';
+        if (entries.length === 0) { list.innerHTML += '<div class="empty-state"><div class="empty-icon">📭</div><p>No entries yet. Log your first mood!</p></div>'; return; }
+        entries.forEach(e => {
+          const div = document.createElement('div');
+          div.className = 'entry-item';
+          const d = new Date(e.date);
+          div.innerHTML = `<div class="entry-left"><span class="entry-mood-icon">${moodEmojis[e.mood]||'😐'}</span><div><div class="entry-mood-name">${e.mood}</div><div class="entry-date">${d.toLocaleDateString()} at ${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>${e.note?`<div style="font-size:0.8rem;color:var(--text-light);margin-top:0.2rem;">"${e.note}"</div>`:''}</div></div><span class="badge badge-purple" style="background:${moodColors[e.mood]||'#C084FC'}20;color:${moodColors[e.mood]||'#C084FC'}">${e.mood}</span>`;
+          list.appendChild(div);
+        });
+      } catch(e) {}
+    }
+
+    function loadMore() { page++; loadEntries(); }
+
+    function renderPatterns(counts) {
+      const container = document.getElementById('patterns');
+      if (Object.keys(counts).length === 0) { container.innerHTML = '<div class="pattern-item">📊 Log more moods to see patterns</div>'; return; }
+      const top = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+      let html = '';
+      if (top[0]) html += `<div class="pattern-item">🏆 Your most common mood is <strong>${top[0][0]}</strong> (${top[0][1]} times)</div>`;
+      if (counts.stressed > 2) html += '<div class="pattern-item">⚠️ Stress appears frequently – consider breathing exercises</div>';
+      if (counts.happy > counts.sad) html += '<div class="pattern-item">📈 Positive trend – you have more happy moments than sad ones</div>';
+      container.innerHTML = html || '<div class="pattern-item">Keep logging moods to discover patterns!</div>';
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

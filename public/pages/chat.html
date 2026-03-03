@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat – VYANA</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .chat-page { flex: 1; display: flex; flex-direction: column; padding: 1rem 1.5rem; max-width: 820px; margin: 0 auto; width: 100%; overflow: hidden; }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-shrink: 0; }
+    .chat-header-info { display: flex; align-items: center; gap: 0.8rem; }
+    .vyana-avatar { width: 46px; height: 46px; background: linear-gradient(135deg, #C084FC, #7C3AED); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .vyana-status { font-size: 0.8rem; color: var(--success); font-weight: 700; }
+    .chat-messages { flex: 1; overflow-y: auto; background: white; border-radius: var(--radius-md) var(--radius-md) 0 0; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; box-shadow: var(--shadow-sm); }
+    .chat-input-area { flex-shrink: 0; display: flex; gap: 0.8rem; padding: 1rem 1.2rem; background: white; border-radius: 0 0 var(--radius-md) var(--radius-md); border-top: 1px solid rgba(196,168,224,0.2); box-shadow: var(--shadow-sm); }
+    .chat-input { flex: 1; border: 2px solid rgba(196,168,224,0.3); border-radius: var(--radius-xl); padding: 0.8rem 1.2rem; font-family: 'Nunito', sans-serif; font-size: 0.95rem; outline: none; resize: none; background: var(--bg-secondary); color: var(--text-primary); transition: var(--transition); max-height: 100px; }
+    .chat-input:focus { border-color: var(--btn-primary); background: white; }
+    .send-btn { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--btn-primary), #7C3AED); border: none; cursor: pointer; color: white; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
+    .send-btn:hover { transform: scale(1.1); }
+    .message { display: flex; gap: 0.7rem; max-width: 80%; animation: messageIn 0.3s ease; }
+    .message.user { align-self: flex-end; flex-direction: row-reverse; }
+    .message-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; background: linear-gradient(135deg, #DDD6FE, #C084FC); }
+    .message.user .message-avatar { background: linear-gradient(135deg, #FDE68A, #F59E0B); }
+    .message-content { display: flex; flex-direction: column; gap: 0.25rem; }
+    .message-bubble { padding: 0.85rem 1.2rem; border-radius: var(--radius-md); font-size: 0.95rem; line-height: 1.6; box-shadow: var(--shadow-sm); }
+    .message.vyana .message-bubble { background: var(--bg-secondary); color: var(--text-primary); border-radius: 4px var(--radius-md) var(--radius-md) var(--radius-md); }
+    .message.user .message-bubble { background: linear-gradient(135deg, var(--btn-primary), #7C3AED); color: white; border-radius: var(--radius-md) 4px var(--radius-md) var(--radius-md); }
+    .message-time { font-size: 0.72rem; color: var(--text-light); }
+    .message.user .message-time { text-align: right; }
+    .typing-indicator { display: none; align-items: center; gap: 4px; padding: 0.8rem 1.2rem; background: var(--bg-secondary); border-radius: 4px var(--radius-md) var(--radius-md) var(--radius-md); width: fit-content; }
+    .typing-indicator.show { display: flex; }
+    .typing-dot { width: 8px; height: 8px; background: var(--accent-lavender); border-radius: 50%; animation: typingBounce 1.2s infinite; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes messageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .quick-prompts { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0.8rem 1.2rem; background: white; border-top: 1px solid rgba(196,168,224,0.1); }
+    .quick-prompt { font-size: 0.8rem; padding: 0.3rem 0.8rem; border-radius: 99px; border: 1px solid rgba(196,168,224,0.4); background: var(--bg-secondary); color: var(--text-secondary); cursor: pointer; font-family: 'Nunito', sans-serif; transition: var(--transition); }
+    .quick-prompt:hover { background: rgba(192,132,252,0.1); color: var(--btn-primary); border-color: var(--btn-primary); }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs"><div class="blob blob-1"></div></div>
+  <nav class="navbar">
+    <a href="/dashboard" class="navbar-brand"><span class="logo-icon">🌸</span> VYANA</a>
+    <div class="navbar-nav">
+      <a href="/chat/history" class="btn btn-secondary btn-sm">📋 History</a>
+      <a href="/dashboard" class="btn btn-secondary btn-sm">← Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="chat-page">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="vyana-avatar">🌸</div>
+        <div>
+          <div style="font-weight:700;font-family:'Poppins',sans-serif;">VYANA</div>
+          <div class="vyana-status">● Online – here for you</div>
+        </div>
+      </div>
+      <a href="/chat/history" class="nav-link" style="font-size:0.85rem;">View all chats</a>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message vyana">
+        <div class="message-avatar">🌸</div>
+        <div class="message-content">
+          <div class="message-bubble">Hello! I'm VYANA, your personal mental health companion. I'm here to listen, support, and help you navigate your emotions. How are you feeling today? 💜</div>
+          <div class="message-time">Just now</div>
+        </div>
+      </div>
+      <div class="message vyana" id="typingMsg" style="display:none;">
+        <div class="message-avatar">🌸</div>
+        <div class="typing-indicator show">
+          <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-prompts">
+      <button class="quick-prompt" onclick="sendQuick('I am feeling anxious')">😰 I feel anxious</button>
+      <button class="quick-prompt" onclick="sendQuick('I am stressed about work')">😤 Work stress</button>
+      <button class="quick-prompt" onclick="sendQuick('I am feeling sad today')">😔 I feel sad</button>
+      <button class="quick-prompt" onclick="sendQuick('I just need someone to talk to')">💬 Just talking</button>
+    </div>
+
+    <div class="chat-input-area">
+      <textarea class="chat-input" id="chatInput" placeholder="Type your message..." rows="1" onkeydown="handleKey(event)"></textarea>
+      <button class="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    let currentChatId = null;
+
+    function getTime() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function addMessage(text, sender) {
+      const container = document.getElementById('chatMessages');
+      const typing = document.getElementById('typingMsg');
+      const div = document.createElement('div');
+      div.className = `message ${sender}`;
+      const avatar = sender === 'vyana' ? '🌸' : '😊';
+      div.innerHTML = `
+        <div class="message-avatar">${avatar}</div>
+        <div class="message-content">
+          <div class="message-bubble">${text}</div>
+          <div class="message-time">${getTime()}</div>
+        </div>`;
+      container.insertBefore(div, typing);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function showTyping(show) {
+      document.getElementById('typingMsg').style.display = show ? 'flex' : 'none';
+      const container = document.getElementById('chatMessages');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      input.style.height = 'auto';
+      addMessage(text, 'user');
+      showTyping(true);
+      try {
+        const res = await fetch('/chat/api/send', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ chatId: currentChatId, message: text })
+        });
+        const data = await res.json();
+        showTyping(false);
+        if (data.reply) { currentChatId = data.chatId; addMessage(data.reply, 'vyana'); }
+        else addMessage('I am having trouble responding right now. Please try again.', 'vyana');
+      } catch(e) {
+        showTyping(false);
+        addMessage('Connection error. Please check your internet and try again.', 'vyana');
+      }
+    }
+
+    function sendQuick(text) {
+      document.getElementById('chatInput').value = text;
+      sendMessage();
+    }
+
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+    }
+
+    const chatInput = document.getElementById('chatInput');
+    chatInput.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+    });
+  </script>
+</body>
+</html>

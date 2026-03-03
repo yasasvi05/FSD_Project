@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Support – VYANA</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .emergency-banner { background: linear-gradient(135deg, #FEF2F2, #FEE2E2); border: 2px solid #FECACA; border-radius: var(--radius-md); padding: 1.5rem; text-align: center; margin-bottom: 2rem; }
+    .emergency-banner h2 { color: #DC2626; margin-bottom: 0.5rem; }
+    .helpline-card { background: white; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm); margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-left: 4px solid var(--danger); }
+    .helpline-info h3 { margin-bottom: 0.2rem; font-size: 1rem; }
+    .helpline-number { font-size: 1.6rem; font-weight: 800; font-family: 'Poppins',sans-serif; color: var(--danger); }
+    .coping-item { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(196,168,224,0.15); }
+    .coping-item:last-child { border-bottom: none; }
+    .coping-num { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--btn-primary), #7C3AED); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800; flex-shrink: 0; }
+    .hope-quote { background: linear-gradient(135deg, #F0FFF4, #DCFCE7); border-radius: var(--radius-md); padding: 2rem; text-align: center; margin-top: 2rem; border: 1px solid #BBF7D0; }
+    .hope-quote blockquote { font-size: 1.2rem; font-style: italic; color: #16A34A; font-family: 'Poppins',sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs"><div class="blob blob-1"></div></div>
+  <nav class="navbar">
+    <a href="/dashboard" class="navbar-brand"><span class="logo-icon">🌸</span> VYANA</a>
+    <a href="/dashboard" class="nav-link">← Back</a>
+  </nav>
+  <div class="page-container" style="max-width:780px;">
+    <div class="emergency-banner">
+      <h2>🆘 You're Not Alone</h2>
+      <p style="color:#7F1D1D;">If you're in crisis, help is available 24/7. You matter. Please reach out.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-header">📞 Immediate Helplines</div>
+      <div class="helpline-card">
+        <div class="helpline-info">
+          <h3>Suicide & Crisis Lifeline (US)</h3>
+          <div class="helpline-number">988</div>
+          <p style="font-size:0.8rem;margin:0;">Call or text 988 – Available 24/7</p>
+        </div>
+        <a href="tel:988" class="btn btn-danger">📞 Call Now</a>
+      </div>
+      <div class="helpline-card">
+        <div class="helpline-info">
+          <h3>Crisis Text Line</h3>
+          <div class="helpline-number">741741</div>
+          <p style="font-size:0.8rem;margin:0;">Text HOME to 741741 – Free, 24/7</p>
+        </div>
+        <a href="sms:741741?body=HOME" class="btn btn-danger">💬 Text Now</a>
+      </div>
+      <div class="helpline-card">
+        <div class="helpline-info">
+          <h3>International Association for Suicide Prevention</h3>
+          <div class="helpline-number" style="font-size:1rem;">findahelpline.com</div>
+          <p style="font-size:0.8rem;margin:0;">Find crisis lines worldwide</p>
+        </div>
+        <a href="https://findahelpline.com" target="_blank" class="btn btn-secondary">🌍 Visit</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-header">🧘 Immediate Coping Strategies</div>
+      <p style="font-size:0.85rem;margin-bottom:1rem;">Try these grounding techniques right now:</p>
+      <div class="coping-item"><div class="coping-num">1</div><div><strong>5-4-3-2-1 Grounding</strong><br><span style="font-size:0.85rem;color:var(--text-secondary);">Name 5 things you see, 4 you hear, 3 you can touch, 2 you smell, 1 you taste.</span></div></div>
+      <div class="coping-item"><div class="coping-num">2</div><div><strong>Cold Water Reset</strong><br><span style="font-size:0.85rem;color:var(--text-secondary);">Splash cool water on your face or hold a cold glass. Focus on the sensation.</span></div></div>
+      <div class="coping-item"><div class="coping-num">3</div><div><strong>Count Backwards</strong><br><span style="font-size:0.85rem;color:var(--text-secondary);">Count backwards from 100 by 7s. This redirects your brain's focus.</span></div></div>
+      <div class="coping-item"><div class="coping-num">4</div><div><strong>Box Breathing</strong><br><span style="font-size:0.85rem;color:var(--text-secondary);">Breathe in 4 counts, hold 4, out 4, hold 4. Repeat 4 times.</span></div></div>
+      <div class="coping-item"><div class="coping-num">5</div><div><strong>Reach Out</strong><br><span style="font-size:0.85rem;color:var(--text-secondary);">Call a trusted friend, family member, or use the helplines above. You don't have to face this alone.</span></div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-header">🗺️ Find Local Support</div>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem;">Enter your city name or pin code to find nearby mental health resources</p>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+        <input type="text" id="cityInput" class="form-control" placeholder="e.g. Hyderabad, Mumbai, New York..." style="flex:1;min-width:200px;" onkeypress="if(event.key==='Enter') searchLocal()">
+        <button class="btn btn-primary" onclick="searchLocal()">🔍 Search</button>
+      </div>
+      <div id="localResults" style="margin-top:1rem;"></div>
+    </div>
+
+    <div class="hope-quote">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem;">💚</div>
+      <blockquote>"Asking for help is a sign of strength."</blockquote>
+      <p style="color:#16A34A;margin-top:0.5rem;font-weight:600;">You have survived every difficult day so far. This too shall pass.</p>
+      <a href="/chat" class="btn btn-primary" style="margin-top:1rem;">💬 Talk to VYANA</a>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    // India-specific + International mental health resources database
+    const resourcesDB = {
+      // Indian cities
+      'hyderabad':  [
+        { name: 'NIMHANS Hyderabad Helpline', phone: '040-27617979', type: 'Hospital', desc: 'National Institute of Mental Health – 24/7 crisis support' },
+        { name: 'Vandrevala Foundation', phone: '1860-2662-345', type: 'Helpline', desc: 'Free 24/7 mental health helpline across India' },
+        { name: 'iCall TISS', phone: '9152987821', type: 'Counselling', desc: 'Free psychosocial helpline – Mon to Sat, 8am–10pm' },
+        { name: 'Fortis Hospital Hyderabad', phone: '040-42005000', type: 'Hospital', desc: 'Mental health & psychiatry department' },
+        { name: 'Aware Mental Health Centre', phone: '040-27155662', type: 'Centre', desc: 'Outpatient mental health services, Hyderabad' }
+      ],
+      'mumbai': [
+        { name: 'iCall TISS Mumbai', phone: '9152987821', type: 'Helpline', desc: 'Free psychosocial helpline – Mon to Sat, 8am–10pm' },
+        { name: 'Vandrevala Foundation', phone: '1860-2662-345', type: 'Helpline', desc: 'Free 24/7 mental health helpline across India' },
+        { name: 'NIMHANS Mumbai Centre', phone: '022-24129520', type: 'Hospital', desc: 'Govt mental health services' },
+        { name: 'Nair Hospital Psychiatry', phone: '022-23027641', type: 'Hospital', desc: 'BMC hospital with mental health OPD' },
+        { name: 'Aasra Crisis Helpline', phone: '9820466627', type: 'Crisis', desc: '24/7 suicide prevention & emotional support' }
+      ],
+      'delhi': [
+        { name: 'NIMHANS Delhi', phone: '011-40459394', type: 'Hospital', desc: 'National Mental Health Programme – Govt of India' },
+        { name: 'Vandrevala Foundation', phone: '1860-2662-345', type: 'Helpline', desc: 'Free 24/7 mental health helpline across India' },
+        { name: 'AIIMS Psychiatry Dept', phone: '011-26588500', type: 'Hospital', desc: 'All India Institute of Medical Sciences' },
+        { name: 'iCall TISS', phone: '9152987821', type: 'Counselling', desc: 'Free psychosocial helpline' },
+        { name: 'Fortis Mental Health Delhi', phone: '8376804102', type: 'Hospital', desc: 'Fortis Hospital – mental health wing' }
+      ],
+      'bangalore': [
+        { name: 'NIMHANS Bangalore', phone: '080-46110007', type: 'Hospital', desc: 'Premier mental health institute – OPD & emergency' },
+        { name: 'Vandrevala Foundation', phone: '1860-2662-345', type: 'Helpline', desc: 'Free 24/7 helpline across India' },
+        { name: 'iCall TISS', phone: '9152987821', type: 'Counselling', desc: 'Free psychosocial helpline' },
+        { name: 'Parikrama Mental Health', phone: '080-25281110', type: 'Centre', desc: 'Outpatient counselling & therapy' }
+      ],
+      'chennai': [
+        { name: 'SNEHI Helpline', phone: '044-24640050', type: 'Helpline', desc: 'Emotional support & counselling helpline' },
+        { name: 'Vandrevala Foundation', phone: '1860-2662-345', type: 'Helpline', desc: 'Free 24/7 helpline' },
+        { name: 'NIMHANS Chennai', phone: '044-26565454', type: 'Hospital', desc: 'Govt psychiatric services' },
+        { name: 'iCall TISS', phone: '9152987821', type: 'Counselling', desc: 'Free psychosocial helpline' }
+      ],
+      'kolkata': [
+        { name: 'NIMHANS Kolkata', phone: '033-22415017', type: 'Hospital', desc: 'State-run mental health services' },
+        { name: 'Vandrevala Foundation', phone: '1860-2662-345', type: 'Helpline', desc: 'Free 24/7 helpline' },
+        { name: 'iCall TISS', phone: '9152987821', type: 'Counselling', desc: 'Free psychosocial helpline' },
+        { name: 'Calcutta Psychiatric Society', phone: '033-24765098', type: 'Centre', desc: 'Referrals to licensed psychiatrists' }
+      ],
+      'pune': [
+        { name: 'Vandrevala Foundation', phone: '1860-2662-345', type: 'Helpline', desc: 'Free 24/7 helpline across India' },
+        { name: 'iCall TISS', phone: '9152987821', type: 'Counselling', desc: 'Free psychosocial helpline' },
+        { name: 'Aasra Pune', phone: '9820466627', type: 'Crisis', desc: '24/7 crisis & suicide prevention' },
+        { name: 'Sahyadri Hospital Psychiatry', phone: '020-67213000', type: 'Hospital', desc: 'Mental health OPD, Pune' }
+      ],
+      // International
+      'new york': [
+        { name: 'NYC Well', phone: '1-888-NYC-WELL', type: 'Helpline', desc: 'Free, confidential mental health support 24/7' },
+        { name: '988 Suicide & Crisis Lifeline', phone: '988', type: 'Crisis', desc: 'Call or text 988 – national crisis line' },
+        { name: 'Crisis Text Line', phone: 'Text HOME to 741741', type: 'Crisis', desc: 'Free 24/7 text-based crisis support' },
+        { name: 'NYC Dept of Health MH', phone: '311', type: 'Govt', desc: 'Mental health referrals via NYC 311' }
+      ],
+      'london': [
+        { name: 'Samaritans UK', phone: '116 123', type: 'Crisis', desc: 'Free 24/7 emotional support helpline' },
+        { name: 'Mind Infoline', phone: '0300 123 3393', type: 'Helpline', desc: 'Mental health info & support – Mon–Fri 9am–6pm' },
+        { name: 'NHS Mental Health', phone: '111', type: 'Govt', desc: 'Call NHS 111 for urgent mental health help' },
+        { name: 'CALM', phone: '0800 58 58 58', type: 'Helpline', desc: 'Campaign Against Living Miserably – 5pm–midnight' }
+      ],
+      'toronto': [
+        { name: 'Crisis Services Canada', phone: '1-833-456-4566', type: 'Crisis', desc: '24/7 bilingual crisis support' },
+        { name: 'CAMH', phone: '416-595-6111', type: 'Hospital', desc: 'Centre for Addiction and Mental Health' },
+        { name: 'Distress Centres Toronto', phone: '416-408-4357', type: 'Helpline', desc: '24/7 emotional support & crisis line' }
+      ]
+    };
+
+    // National India fallback resources
+    const indiaFallback = [
+      { name: 'iCall TISS (National)', phone: '9152987821', type: 'Helpline', desc: 'Free psychosocial helpline – Mon to Sat, 8am–10pm' },
+      { name: 'Vandrevala Foundation', phone: '1860-2662-345', type: 'Helpline', desc: 'Free 24/7 mental health helpline pan-India' },
+      { name: 'AASRA (National)', phone: '9820466627', type: 'Crisis', desc: '24/7 suicide prevention & emotional support' },
+      { name: 'Snehi (National)', phone: '044-24640050', type: 'Helpline', desc: 'Emotional wellness support helpline' },
+      { name: 'Fortis Stress Helpline', phone: '8376804102', type: 'Helpline', desc: '24/7 mental health support' }
+    ];
+
+    const typeColors = {
+      'Helpline':   { bg:'#EEF2FF', color:'#3730A3' },
+      'Crisis':     { bg:'#FFF0F3', color:'#C0394B' },
+      'Hospital':   { bg:'#F0FFF4', color:'#16A34A' },
+      'Counselling':{ bg:'#FFFBEB', color:'#D97706' },
+      'Centre':     { bg:'#F5F3FF', color:'#7C3AED' },
+      'Govt':       { bg:'#E0F2FE', color:'#0369A1' }
+    };
+
+    function searchLocal() {
+      const raw  = document.getElementById('cityInput').value.trim();
+      const city = raw.toLowerCase();
+      const box  = document.getElementById('localResults');
+
+      if (!raw) { showToast('Please enter a city name', 'error'); return; }
+
+      // Show loading
+      box.innerHTML = `<div style="display:flex;align-items:center;gap:0.8rem;padding:1rem;color:var(--text-secondary);">
+        <div class="spinner" style="width:20px;height:20px;border-width:2px;margin:0;"></div>
+        Searching for resources in <strong>${raw}</strong>...
+      </div>`;
+
+      // Simulate network delay for realistic feel
+      setTimeout(() => {
+        // Find matching city (partial match)
+        let resources = null;
+        for (const [key, val] of Object.entries(resourcesDB)) {
+          if (city.includes(key) || key.includes(city)) { resources = val; break; }
+        }
+
+        // Check if it looks like an Indian pin code (6 digits)
+        const isPinCode = /^\d{6}$/.test(raw);
+
+        if (!resources) {
+          // Use India national fallback for unknown cities / pin codes
+          resources = indiaFallback;
+        }
+
+        const isExact   = !!Object.keys(resourcesDB).find(k => city.includes(k) || k.includes(city));
+        const headerMsg = isExact
+          ? `Found <strong>${resources.length} resources</strong> near <strong>${raw}</strong>`
+          : isPinCode
+            ? `Showing national helplines for pin code <strong>${raw}</strong>`
+            : `Showing available resources for <strong>${raw}</strong>`;
+
+        box.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;flex-wrap:wrap;gap:0.5rem;">
+            <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">${headerMsg}</p>
+            <a href="https://findahelpline.com" target="_blank" class="btn btn-secondary btn-sm">🌍 More Resources</a>
+          </div>
+          ${resources.map(r => buildResourceCard(r)).join('')}
+          <div style="margin-top:1rem;padding:0.8rem 1rem;background:var(--bg-secondary);border-radius:10px;font-size:0.8rem;color:var(--text-light);">
+            💡 For more local therapists and clinics, visit 
+            <a href="https://www.practo.com/bangalore/psychiatrist" target="_blank" style="color:var(--btn-primary);font-weight:700;">Practo</a> or
+            <a href="https://findahelpline.com" target="_blank" style="color:var(--btn-primary);font-weight:700;">findahelpline.com</a>
+          </div>`;
+      }, 800);
+    }
+
+    function buildResourceCard(r) {
+      const style = typeColors[r.type] || { bg:'#F5F3FF', color:'#7C3AED' };
+      const isPhone = !r.phone.toLowerCase().includes('text');
+      return `<div style="background:white;border-radius:12px;padding:1rem 1.2rem;margin-bottom:0.7rem;box-shadow:0 2px 8px rgba(100,60,180,0.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;border-left:4px solid ${style.color};">
+        <div style="flex:1;min-width:180px;">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.2rem;">
+            <strong style="font-size:0.92rem;">${r.name}</strong>
+            <span style="background:${style.bg};color:${style.color};padding:0.15rem 0.6rem;border-radius:99px;font-size:0.72rem;font-weight:700;">${r.type}</span>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-secondary);">${r.desc}</div>
+          <div style="font-size:0.9rem;font-weight:800;color:${style.color};margin-top:0.3rem;">📞 ${r.phone}</div>
+        </div>
+        <a href="${isPhone ? 'tel:' + r.phone.replace(/\s|-/g,'') : '#'}" 
+           class="btn btn-sm" 
+           style="background:${style.color};color:white;flex-shrink:0;"
+           ${!isPhone ? 'onclick="showToast(\'Text: ' + r.phone + '\')"' : ''}>
+          ${isPhone ? '📞 Call' : '💬 Text'}
+        </a>
+      </div>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile – VYANA</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .profile-banner { background: linear-gradient(135deg, #C084FC, #7C3AED); border-radius: var(--radius-lg); padding: 2.5rem; color: white; margin-bottom: 2rem; display: flex; align-items: center; gap: 1.5rem; position: relative; overflow: hidden; }
+    .profile-avatar { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border: 3px solid rgba(255,255,255,0.4); flex-shrink: 0; }
+    .profile-info h2 { color: white; margin-bottom: 0.2rem; }
+    .profile-info p { opacity: 0.85; font-size: 0.9rem; }
+    .settings-section { background: white; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm); margin-bottom: 1.5rem; }
+    .settings-row { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 0; border-bottom: 1px solid rgba(196,168,224,0.15); }
+    .settings-row:last-child { border-bottom: none; }
+    .settings-label { font-weight: 600; font-size: 0.9rem; }
+    .settings-value { color: var(--text-light); font-size: 0.85rem; }
+    .danger-zone { background: #FFF0F3; border: 1px solid #FECDD3; border-radius: var(--radius-md); padding: 1.5rem; }
+    .danger-zone h3 { color: #DC2626; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+  <nav class="navbar">
+    <a href="/dashboard" class="navbar-brand"><span class="logo-icon">🌸</span> VYANA</a>
+    <div class="navbar-nav">
+      <a href="/dashboard" class="nav-link">← Dashboard</a>
+      <a href="/auth/logout" class="btn btn-secondary btn-sm">Logout</a>
+    </div>
+  </nav>
+  <div class="page-container" style="max-width:800px;">
+    <div class="profile-banner">
+      <div class="profile-avatar" id="profileAvatar">🌸</div>
+      <div class="profile-info">
+        <h2 id="profileName">Loading...</h2>
+        <p id="profileEmail"></p>
+        <p id="memberSince"></p>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:1.5rem;">
+      <div class="stat-card"><div class="stat-number" id="statDays">–</div><div class="stat-label">Days Active</div></div>
+      <div class="stat-card"><div class="stat-number" id="statChats">–</div><div class="stat-label">Chats</div></div>
+      <div class="stat-card"><div class="stat-number" id="statMoods">–</div><div class="stat-label">Moods Tracked</div></div>
+      <div class="stat-card"><div class="stat-number">💜</div><div class="stat-label">Member</div></div>
+    </div>
+
+    <div class="settings-section">
+      <div class="card-header">⚙️ Account Settings</div>
+      <div class="settings-row">
+        <div><div class="settings-label">Full Name</div><div class="settings-value" id="settingName">–</div></div>
+        <button class="btn btn-secondary btn-sm" onclick="openEdit()">Edit</button>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">Email</div><div class="settings-value" id="settingEmail">–</div></div>
+        <button class="btn btn-secondary btn-sm" onclick="openEdit()">Change</button>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">Password</div><div class="settings-value">••••••••</div></div>
+        <button class="btn btn-secondary btn-sm">Change</button>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">Notifications</div><div class="settings-value">Daily mood reminders</div></div>
+        <button class="btn btn-secondary btn-sm">Manage</button>
+      </div>
+    </div>
+
+    <div id="editForm" style="display:none;" class="settings-section">
+      <div class="card-header">✏️ Edit Profile</div>
+      <div id="editAlert"></div>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="editName" class="form-control">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="editEmail" class="form-control">
+      </div>
+      <div style="display:flex;gap:0.8rem;">
+        <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+        <button class="btn btn-secondary" onclick="closeEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="danger-zone">
+      <h3>🔐 Data & Privacy</h3>
+      <p style="font-size:0.85rem;margin-bottom:1rem;">Your data is private and securely stored. You can download or delete it at any time.</p>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="showToast('Download feature coming soon')">📥 Download My Data</button>
+        <button class="btn btn-danger" onclick="confirmDelete()">🗑️ Delete Account</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    async function loadProfile() {
+      try {
+        const res = await fetch('/profile/api/data');
+        const { user, stats } = await res.json();
+        document.getElementById('profileName').textContent = user.fullName;
+        document.getElementById('profileEmail').textContent = user.email;
+        document.getElementById('memberSince').textContent = `Member since ${new Date(user.createdAt).toLocaleDateString('en-US',{month:'long',year:'numeric'})}`;
+        document.getElementById('settingName').textContent = user.fullName;
+        document.getElementById('settingEmail').textContent = user.email;
+        document.getElementById('editName').value = user.fullName;
+        document.getElementById('editEmail').value = user.email;
+        document.getElementById('statDays').textContent = stats.daysActive;
+        document.getElementById('statChats').textContent = stats.chats;
+        document.getElementById('statMoods').textContent = stats.moodsTracked;
+        document.getElementById('profileAvatar').textContent = user.fullName[0].toUpperCase();
+      } catch(e) {}
+    }
+
+    function openEdit() {
+      document.getElementById('editForm').style.display = 'block';
+      document.getElementById('editForm').scrollIntoView({ behavior: 'smooth' });
+    }
+    function closeEdit() { document.getElementById('editForm').style.display = 'none'; }
+
+    async function saveProfile() {
+      const fullName = document.getElementById('editName').value.trim();
+      const email = document.getElementById('editEmail').value.trim();
+      try {
+        const res = await fetch('/profile/api/update', {
+          method: 'PUT', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ fullName, email })
+        });
+        const data = await res.json();
+        if (data.success) { showToast('Profile updated! ✓'); closeEdit(); loadProfile(); }
+        else document.getElementById('editAlert').innerHTML = `<div class="alert alert-error">${data.error}</div>`;
+      } catch(e) { showToast('Update failed', 'error'); }
+    }
+
+    function confirmDelete() {
+      if (confirm('Are you sure? This will permanently delete your account and all data.')) {
+        fetch('/profile/api/delete', { method: 'DELETE' })
+          .then(() => window.location.href = '/')
+          .catch(() => showToast('Delete failed', 'error'));
+      }
+    }
+
+    loadProfile();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat History – VYANA</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .search-bar { position: relative; margin-bottom: 1.5rem; }
+    .search-bar input { padding-left: 2.8rem; }
+    .search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+    .chat-item { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border-bottom: 1px solid rgba(196,168,224,0.15); cursor: pointer; transition: var(--transition); text-decoration: none; color: inherit; }
+    .chat-item:hover { background: var(--bg-secondary); }
+    .chat-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-lilac), var(--btn-primary)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .chat-preview { flex: 1; min-width: 0; }
+    .chat-title { font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-snippet { font-size: 0.8rem; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chat-meta { text-align: right; flex-shrink: 0; }
+    .chat-time { font-size: 0.75rem; color: var(--text-light); }
+    .section-label { font-size: 0.8rem; font-weight: 800; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.8rem 1.2rem 0.4rem; }
+    .pinned-section { background: rgba(192,132,252,0.05); border-radius: var(--radius-sm); margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs"><div class="blob blob-1"></div></div>
+  <nav class="navbar">
+    <a href="/dashboard" class="navbar-brand"><span class="logo-icon">🌸</span> VYANA</a>
+    <div class="navbar-nav">
+      <a href="/chat" class="btn btn-primary btn-sm">+ New Chat</a>
+      <a href="/dashboard" class="nav-link">← Back</a>
+    </div>
+  </nav>
+  <div class="page-container">
+    <div class="page-header">
+      <h1>💬 Previous Conversations</h1>
+      <p>Your chat history with VYANA</p>
+    </div>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="form-control" id="searchInput" placeholder="Search conversations..." oninput="filterChats()">
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div id="pinnedSection" class="pinned-section" style="display:none;">
+        <div class="section-label">📌 Pinned</div>
+        <div id="pinnedList"></div>
+      </div>
+      <div id="chatList"><div class="spinner" style="margin:2rem auto;"></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="/chat" class="btn btn-primary">💬 Start New Conversation</a>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    let allChats = [];
+
+    function timeAgo(date) {
+      const now = Date.now(), d = new Date(date).getTime(), diff = now - d;
+      if (diff < 60000) return 'just now';
+      if (diff < 3600000) return Math.floor(diff/60000) + 'm ago';
+      if (diff < 86400000) return Math.floor(diff/3600000) + 'h ago';
+      return new Date(date).toLocaleDateString();
+    }
+
+    function renderChat(chat) {
+      const lastMsg = chat.messages[chat.messages.length - 1];
+      const preview = lastMsg ? lastMsg.text.slice(0, 60) + '...' : 'No messages';
+      return `<a href="/chat?id=${chat._id}" class="chat-item">
+        <div class="chat-avatar">💬</div>
+        <div class="chat-preview">
+          <div class="chat-title">${chat.title || 'Conversation'}</div>
+          <div class="chat-snippet">${preview}</div>
+        </div>
+        <div class="chat-meta">
+          <div class="chat-time">${timeAgo(chat.updatedAt)}</div>
+          ${chat.pinned ? '<div style="font-size:0.75rem;color:var(--btn-primary);">📌 Pinned</div>' : ''}
+        </div>
+      </a>`;
+    }
+
+    async function loadChats() {
+      try {
+        const res = await fetch('/chat/api/history');
+        allChats = await res.json();
+        renderList(allChats);
+      } catch(e) {
+        document.getElementById('chatList').innerHTML = '<div class="empty-state"><div class="empty-icon">💬</div><p>Could not load chats. <a href="/chat">Start a new one!</a></p></div>';
+      }
+    }
+
+    function renderList(chats) {
+      const pinned = chats.filter(c => c.pinned);
+      const regular = chats.filter(c => !c.pinned);
+      if (pinned.length > 0) {
+        document.getElementById('pinnedSection').style.display = 'block';
+        document.getElementById('pinnedList').innerHTML = pinned.map(renderChat).join('');
+      }
+      if (regular.length === 0) {
+        document.getElementById('chatList').innerHTML = '<div class="empty-state"><div class="empty-icon">💬</div><p>No conversations yet. <a href="/chat" style="color:var(--btn-primary);font-weight:700;">Start chatting!</a></p></div>';
+      } else {
+        const today = [], yesterday = [], older = [];
+        const now = new Date(); const yest = new Date(); yest.setDate(yest.getDate()-1);
+        regular.forEach(c => {
+          const d = new Date(c.updatedAt);
+          if (d.toDateString() === now.toDateString()) today.push(c);
+          else if (d.toDateString() === yest.toDateString()) yesterday.push(c);
+          else older.push(c);
+        });
+        let html = '';
+        if (today.length) html += `<div class="section-label">📅 Today</div>${today.map(renderChat).join('')}`;
+        if (yesterday.length) html += `<div class="section-label">📅 Yesterday</div>${yesterday.map(renderChat).join('')}`;
+        if (older.length) html += `<div class="section-label">📅 Earlier</div>${older.map(renderChat).join('')}`;
+        document.getElementById('chatList').innerHTML = html;
+      }
+    }
+
+    function filterChats() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      renderList(q ? allChats.filter(c => c.title.toLowerCase().includes(q) || c.messages.some(m => m.text.toLowerCase().includes(q))) : allChats);
+    }
+
+    loadChats();
+  </script>
+</body>
+</html>

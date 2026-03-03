@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VYANA – Your Mental Health Companion</title>
+  <link rel="stylesheet" href="/css/vyana.css">
+  <style>
+    .hero { min-height: calc(100vh - 64px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative; overflow: hidden; }
+    .hero-bg-circle { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-bg-circle:nth-child(1) { width:600px;height:600px;background:radial-gradient(circle,rgba(184,155,232,0.25) 0%,transparent 70%);top:-150px;right:-150px; }
+    .hero-bg-circle:nth-child(2) { width:500px;height:500px;background:radial-gradient(circle,rgba(181,201,176,0.2) 0%,transparent 70%);bottom:-100px;left:-100px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(184,155,232,0.2); border: 1px solid rgba(184,155,232,0.4); border-radius: 50px; padding: 0.4rem 1rem; font-size: 0.85rem; color: var(--purple-mid); margin-bottom: 1.5rem; animation: slideUp 0.5s ease; }
+    .hero-title { font-size: clamp(2.2rem,5vw,3.5rem); font-weight: 700; color: var(--purple-deep); line-height: 1.2; margin-bottom: 1rem; animation: slideUp 0.5s ease 0.1s both; }
+    .hero-title span { background: linear-gradient(135deg, var(--purple-mid), var(--lavender-deep)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-subtitle { font-size: 1.1rem; color: var(--gray-text); max-width: 520px; margin: 0 auto 2rem; line-height: 1.7; animation: slideUp 0.5s ease 0.2s both; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; animation: slideUp 0.5s ease 0.3s both; }
+    .feature-section { padding: 4rem 2rem; }
+    .features-heading { text-align: center; font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .features-sub { text-align: center; color: var(--gray-text); margin-bottom: 2.5rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+    .feature-card { background: var(--white); border-radius: var(--radius-lg); padding: 2rem; text-align: center; box-shadow: var(--shadow-sm); border: 1px solid rgba(184,155,232,0.15); transition: var(--transition); }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .feature-card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .feature-card p { font-size: 0.88rem; color: var(--gray-text); line-height: 1.6; }
+    .hero-quote { margin-top: 3rem; font-style: italic; color: var(--gray-text); font-size: 1rem; animation: slideUp 0.5s ease 0.4s both; }
+    .floating-blob { position: absolute; pointer-events: none; }
+    .wave-divider { background: var(--white); clip-path: ellipse(100% 55% at 50% 100%); height: 80px; margin-top: -2px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="navbar-brand"><span>🌸</span> VYANA</a>
+    <div class="navbar-actions">
+      <a href="/login" class="btn btn-secondary btn-sm">Login</a>
+      <a href="/register" class="btn btn-primary btn-sm">Register</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle"></div>
+    <span class="hero-badge">🌱 Free & Confidential Support</span>
+    <h1 class="hero-title">Your Personal <span>Mental Health</span> Companion</h1>
+    <p class="hero-subtitle">Here to listen, always. VYANA provides compassionate AI-powered emotional support, mood tracking, and personalized self-care — available 24/7.</p>
+    <div class="hero-cta">
+      <a href="/register" class="btn btn-primary btn-lg">Get Started – It's Free 🌸</a>
+      <a href="#features" class="btn btn-secondary btn-lg">Learn More</a>
+    </div>
+    <p class="hero-quote">"You're not alone in this journey"</p>
+  </section>
+
+  <div class="wave-divider"></div>
+
+  <section class="feature-section" id="features" style="background:white;">
+    <h2 class="features-heading">Everything you need to feel supported</h2>
+    <p class="features-sub">Compassionate tools designed for your emotional wellbeing</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">💬</span>
+        <h3>AI Chat Support</h3>
+        <p>Talk to VYANA anytime. Our empathetic AI listens without judgement and responds with compassion.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Mood Tracker</h3>
+        <p>Log your daily moods and discover patterns in your emotional wellbeing over time.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🫂</span>
+        <h3>24/7 Support</h3>
+        <p>VYANA is always here. Whenever you need someone to talk to, we're just a message away.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌿</span>
+        <h3>Self-Care Sanctuary</h3>
+        <p>Personalized breathing exercises, journaling prompts, and grounding techniques for your needs.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔐</span>
+        <h3>Private & Secure</h3>
+        <p>Your conversations and data are completely private and securely encrypted.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🆘</span>
+        <h3>Emergency Support</h3>
+        <p>Quick access to crisis helplines and grounding techniques when you need immediate help.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:var(--lavender-bg);text-align:center;padding:2rem;color:var(--gray-text);font-size:0.85rem;border-top:1px solid var(--gray-mid);">
+    <p>🌸 <strong style="color:var(--purple-mid)">VYANA</strong> &nbsp;·&nbsp; Your Mental Health Companion &nbsp;·&nbsp; <a href="/emergency" class="link">Emergency Support</a></p>
+    <p style="margin-top:0.5rem;">© 2024 VYANA. All rights reserved. &nbsp;·&nbsp; <em>You matter. You are enough.</em></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); });
+    });
+  </script>
+</body>
+</html>
